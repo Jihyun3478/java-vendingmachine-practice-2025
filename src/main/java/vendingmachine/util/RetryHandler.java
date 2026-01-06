@@ -7,7 +7,7 @@ public class RetryHandler {
         while(true) {
             try {
                 return supplier.get();
-            } catch (Exception exception) {
+            } catch (IllegalArgumentException exception) {
                 System.out.println(exception.getMessage());
             }
         }

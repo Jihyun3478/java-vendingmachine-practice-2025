@@ -10,12 +10,8 @@ public class Products {
     }
 
     public boolean isPurchaseAvailable(String productName) {
-        boolean isAvailable = products.stream()
-                .anyMatch(product -> product.isExist(productName) || !product.isQuantityLessThanOne());
-        if (!isAvailable) {
-            throw new IllegalArgumentException("[ERROR] 구매할 수 없는 상품입니다. 다시 입력해주세요.");
-        }
-        return true;
+        return products.stream()
+                .anyMatch(product -> product.isExist(productName) && !product.isQuantityLessThanOne());
     }
 
     public Product getProduct(String productName) {
@@ -31,9 +27,10 @@ public class Products {
 
     private int lowestPrice() {
         return products.stream()
+                .filter(product -> !product.isQuantityLessThanOne())
                 .map(Product::getPrice)
                 .min(Integer::compare)
-                .orElse(0);
+                .orElse(Integer.MAX_VALUE);
     }
 
     private boolean isSoldOut() {

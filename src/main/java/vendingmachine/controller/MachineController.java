@@ -1,6 +1,8 @@
 package vendingmachine.controller;
 
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import vendingmachine.domain.machine.Coin;
 import vendingmachine.domain.machine.Machine;
 import vendingmachine.domain.machine.Money;
@@ -83,7 +85,6 @@ public class MachineController {
             }
         }
     }
-
     private void printSmallMoney(Machine machine, Money depositMoney) {
         outputView.printRemainDeposit(depositMoney.getMoney());
         Map<Coin, Integer> smallMoney = machine.calculateSmallMoney(depositMoney);

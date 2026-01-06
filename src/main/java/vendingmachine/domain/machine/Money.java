@@ -29,10 +29,6 @@ public class Money {
         this.money -= money;
     }
 
-    public int divide(int coinAmount) {
-        return this.money / coinAmount;
-    }
-
     public boolean isMoreThanZero() {
         return this.money > 0;
     }
