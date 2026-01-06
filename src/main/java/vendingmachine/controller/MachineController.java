@@ -6,13 +6,16 @@ import vendingmachine.domain.machine.Money;
 import vendingmachine.service.CoinGenerator;
 import vendingmachine.util.RetryHandler;
 import vendingmachine.view.InputView;
+import vendingmachine.view.OutputView;
 
 public class MachineController {
     private final InputView inputView;
+    private final OutputView outputView;
     private final CoinGenerator coinGenerator;
 
-    public MachineController(InputView inputView, CoinGenerator coinGenerator) {
+    public MachineController(InputView inputView, OutputView outputView, CoinGenerator coinGenerator) {
         this.inputView = inputView;
+        this.outputView = outputView;
         this.coinGenerator = coinGenerator;
     }
 
@@ -29,6 +32,8 @@ public class MachineController {
                 remainMoney -= randomAmount;
             }
         }
+
+        outputView.printMachineMoney(machine.getCoins());
     }
 
     private Money getMachineMoney() {

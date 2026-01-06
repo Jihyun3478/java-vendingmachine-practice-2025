@@ -16,4 +16,8 @@ public class Machine {
         Coin coin = Coin.fromAmount(randomAmount);
         coins.put(coin, coins.getOrDefault(coin, 0) + 1);
     }
+
+    public Map<Coin, Integer> getCoins() {
+        return coins;
+    }
 }
