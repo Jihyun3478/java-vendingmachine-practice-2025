@@ -12,7 +12,6 @@ public class OutputView {
         for (Entry<Coin, Integer> coin : coins.entrySet()) {
             System.out.printf("%d원 - %d개%n", coin.getKey().getAmount(), coin.getValue());
         }
-        System.out.println();
     }
 
     public void printErrorMessage(IllegalArgumentException exception) {

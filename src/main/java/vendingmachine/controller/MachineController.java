@@ -28,6 +28,7 @@ public class MachineController {
         createMachine(machineMoney);
 
         List<Product> product = getProduct();
+        Money depositMoney = getDepositMoney();
     }
 
     private Money getMachineMoney() {
@@ -35,7 +36,6 @@ public class MachineController {
             String input = inputView.readMachineMoney();
             return new Money(InputParser.parseNumber(input));
         });
-
     }
 
     private void createMachine(Money machineMoney) {
@@ -58,6 +58,12 @@ public class MachineController {
             String input = inputView.readProductInfo();
             return InputParser.parseProductInfo(input);
         });
+    }
 
+    private Money getDepositMoney() {
+        return RetryHandler.retryUntilSuccessWithReturn(() -> {
+            String input = inputView.readDepositMoney();
+            return new Money(InputParser.parseNumber(input));
+        });
     }
 }

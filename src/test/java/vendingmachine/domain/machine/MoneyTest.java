@@ -9,18 +9,18 @@ import org.junit.jupiter.api.Test;
 
 class MoneyTest {
     @Nested
-    @DisplayName("자판기 보유 금액 생성 테스트")
-    class 자판기_보유_금액_생성_테스트 {
+    @DisplayName("금액 생성 테스트")
+    class 금액_생성_테스트 {
         @Test
-        @DisplayName("자판기가 보유하고 있는 금액을 생성한다.")
-        void 정상_케이스() {
+        @DisplayName("금액을 생성한다.")
+        void 금액을_생성한다() {
             assertDoesNotThrow(() -> new Money(100));
         }
     }
 
     @Nested
-    @DisplayName("자판기 보유 금액 생성 예외 테스트")
-    class 자판기_보유_금액_생성_예외_테스트 {
+    @DisplayName("금액 생성 예외 테스트")
+    class 금액_생성_예외_테스트 {
         @Test
         @DisplayName("금액이 10원으로 나누어떨어지지 않는 경우, 예외가 발생한다.")
         void 금액이_10원으로_나누어떨어지지_않는_경우_예외가_발생한다() {
