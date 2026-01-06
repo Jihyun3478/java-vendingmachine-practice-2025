@@ -1,7 +1,7 @@
 package vendingmachine.domain.machine;
 
 public class Money {
-    private int money;
+    private final int money;
 
     public Money(int money) {
         validate(money);

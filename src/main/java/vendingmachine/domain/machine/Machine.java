@@ -1,5 +1,6 @@
 package vendingmachine.domain.machine;
 
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
 
@@ -18,6 +19,6 @@ public class Machine {
     }
 
     public Map<Coin, Integer> getCoins() {
-        return coins;
+        return Collections.unmodifiableMap(coins);
     }
 }
