@@ -24,4 +24,8 @@ public class Money {
             throw new IllegalArgumentException("[ERROR] 금액은 100원부터 입력 가능합니다. 다시 입력해주세요.");
         }
     }
+
+    public int getMoney() {
+        return money;
+    }
 }
