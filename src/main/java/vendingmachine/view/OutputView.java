@@ -9,13 +9,22 @@ public class OutputView {
 
     public void printMachineMoney(Map<Coin, Integer> coins) {
         System.out.println(NEW_LINE + "자판기가 보유한 동전");
-        for (Entry<Coin, Integer> coin : coins.entrySet()) {
-            System.out.printf("%d원 - %d개%n", coin.getKey().getAmount(), coin.getValue());
-        }
+        printCoinsFormat(coins);
     }
 
     public void printRemainDeposit(int depositMoney) {
-        System.out.println(NEW_LINE + "투입 금액: " + depositMoney);
+        System.out.printf("%n투입 금액: %d원%n", depositMoney);
+    }
+
+    public void printSmallMoney(Map<Coin, Integer> coins) {
+        System.out.println("잔돈");
+        printCoinsFormat(coins);
+    }
+
+    private void printCoinsFormat(Map<Coin, Integer> coins) {
+        for (Entry<Coin, Integer> coin : coins.entrySet()) {
+            System.out.printf("%d원 - %d개%n", coin.getKey().getAmount(), coin.getValue());
+        }
     }
 
     public void printErrorMessage(IllegalArgumentException exception) {

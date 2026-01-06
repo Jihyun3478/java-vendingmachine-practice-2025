@@ -1,5 +1,6 @@
 package vendingmachine.controller;
 
+import java.util.Map;
 import vendingmachine.domain.machine.Coin;
 import vendingmachine.domain.machine.Machine;
 import vendingmachine.domain.machine.Money;
@@ -24,22 +25,13 @@ public class MachineController {
 
     public void start() {
         Money machineMoney = getMachineMoney();
-
-        createMachine(machineMoney);
+        Machine machine = createMachine(machineMoney);
 
         Products products = getProduct();
         Money depositMoney = getDepositMoney();
 
-        while (!products.isPurchaseEnd(depositMoney.getMoney())) {
-            outputView.printRemainDeposit(depositMoney.getMoney());
-            String purchaseProduct = getPurchaseProduct();
-
-            if (products.isPurchaseAvailable(purchaseProduct)) {
-                Product product = products.getProduct(purchaseProduct);
-                product.decreaseQuantity();
-                depositMoney.payMoney(product.getPrice());
-            }
-        }
+        repeatPurchase(products, depositMoney);
+        printSmallMoney(machine, depositMoney);
     }
 
     private Money getMachineMoney() {
@@ -49,7 +41,7 @@ public class MachineController {
         });
     }
 
-    private void createMachine(Money machineMoney) {
+    private Machine createMachine(Money machineMoney) {
         Machine machine = new Machine();
         int remainMoney = machineMoney.getMoney();
         while(remainMoney > 0) {
@@ -62,6 +54,7 @@ public class MachineController {
         }
 
         outputView.printMachineMoney(machine.getCoins());
+        return machine;
     }
 
     private Products getProduct() {
@@ -76,6 +69,25 @@ public class MachineController {
             String input = inputView.readDepositMoney();
             return new Money(InputParser.parseNumber(input));
         });
+    }
+
+    private void repeatPurchase(Products products, Money depositMoney) {
+        while (!products.isPurchaseEnd(depositMoney.getMoney())) {
+            outputView.printRemainDeposit(depositMoney.getMoney());
+            String purchaseProduct = getPurchaseProduct();
+
+            if (products.isPurchaseAvailable(purchaseProduct)) {
+                Product product = products.getProduct(purchaseProduct);
+                product.decreaseQuantity();
+                depositMoney.payMoney(product.getPrice());
+            }
+        }
+    }
+
+    private void printSmallMoney(Machine machine, Money depositMoney) {
+        outputView.printRemainDeposit(depositMoney.getMoney());
+        Map<Coin, Integer> smallMoney = machine.calculateSmallMoney(depositMoney);
+        outputView.printSmallMoney(smallMoney);
     }
 
     private String getPurchaseProduct() {
