@@ -1,7 +1,7 @@
 package vendingmachine.domain.machine;
 
 public class Money {
-    private final int money;
+    private int money;
 
     public Money(int money) {
         validate(money);
@@ -23,6 +23,10 @@ public class Money {
         if (money < 100) {
             throw new IllegalArgumentException("[ERROR] 금액은 100원부터 입력 가능합니다. 다시 입력해주세요.");
         }
+    }
+
+    public void payMoney(int money) {
+        this.money -= money;
     }
 
     public int getMoney() {

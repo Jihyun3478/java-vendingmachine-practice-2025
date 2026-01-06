@@ -3,7 +3,7 @@ package vendingmachine.domain.machine;
 public class Product {
     private final String name;
     private final int price;
-    private final int quantity;
+    private int quantity;
 
     public Product(String name, int price, int quantity) {
         validate(name, price, quantity);
@@ -41,5 +41,24 @@ public class Product {
         if (quantity <= 0) {
             throw new IllegalArgumentException("[ERROR] 상품 수량은 1개 이상이여야 합니다. 다시 입력해주세요.");
         }
+    }
+
+    public void decreaseQuantity() {
+        if (isQuantityLessThanOne()) {
+            throw new IllegalArgumentException("[ERROR] 해당 상품의 재고가 없습니다. 다시 입력해주세요.");
+        }
+        this.quantity -= 1;
+    }
+
+    public boolean isQuantityLessThanOne() {
+        return this.quantity <= 0;
+    }
+
+    public boolean isExist(String productName) {
+        return this.name.equals(productName);
+    }
+
+    public int getPrice() {
+        return price;
     }
 }

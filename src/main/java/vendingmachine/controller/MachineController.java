@@ -1,10 +1,9 @@
 package vendingmachine.controller;
 
-import java.util.List;
 import vendingmachine.domain.machine.Coin;
 import vendingmachine.domain.machine.Machine;
 import vendingmachine.domain.machine.Money;
-import vendingmachine.domain.machine.Product;
+import vendingmachine.domain.machine.Products;
 import vendingmachine.service.CoinGenerator;
 import vendingmachine.util.InputParser;
 import vendingmachine.util.RetryHandler;
@@ -27,9 +26,12 @@ public class MachineController {
 
         createMachine(machineMoney);
 
-        List<Product> product = getProduct();
+        Products products = getProduct();
         Money depositMoney = getDepositMoney();
         outputView.printRemainDeposit(depositMoney.getMoney());
+
+        String purchaseProduct = getPurchaseProduct();
+        products.isPurchaseAvailable(purchaseProduct);
     }
 
     private Money getMachineMoney() {
@@ -54,10 +56,10 @@ public class MachineController {
         outputView.printMachineMoney(machine.getCoins());
     }
 
-    private List<Product> getProduct() {
+    private Products getProduct() {
         return RetryHandler.retryUntilSuccessWithReturn(() -> {
             String input = inputView.readProductInfo();
-            return InputParser.parseProductInfo(input);
+            return new Products(InputParser.parseProductInfo(input));
         });
     }
 
@@ -66,5 +68,9 @@ public class MachineController {
             String input = inputView.readDepositMoney();
             return new Money(InputParser.parseNumber(input));
         });
+    }
+
+    private String getPurchaseProduct() {
+        return RetryHandler.retryUntilSuccessWithReturn(inputView::readPurchaseProduct);
     }
 }
