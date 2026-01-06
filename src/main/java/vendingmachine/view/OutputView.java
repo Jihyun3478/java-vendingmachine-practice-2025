@@ -14,6 +14,10 @@ public class OutputView {
         }
     }
 
+    public void printRemainDeposit(int depositMoney) {
+        System.out.println("투입 금액: " + depositMoney);
+    }
+
     public void printErrorMessage(IllegalArgumentException exception) {
         System.out.println(exception.getMessage());
     }

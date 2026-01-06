@@ -29,6 +29,7 @@ public class MachineController {
 
         List<Product> product = getProduct();
         Money depositMoney = getDepositMoney();
+        outputView.printRemainDeposit(depositMoney.getMoney());
     }
 
     private Money getMachineMoney() {
