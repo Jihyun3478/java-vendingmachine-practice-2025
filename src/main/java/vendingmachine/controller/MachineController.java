@@ -3,6 +3,7 @@ package vendingmachine.controller;
 import vendingmachine.domain.machine.Coin;
 import vendingmachine.domain.machine.Machine;
 import vendingmachine.domain.machine.Money;
+import vendingmachine.domain.machine.Product;
 import vendingmachine.domain.machine.Products;
 import vendingmachine.service.CoinGenerator;
 import vendingmachine.util.InputParser;
@@ -28,10 +29,17 @@ public class MachineController {
 
         Products products = getProduct();
         Money depositMoney = getDepositMoney();
-        outputView.printRemainDeposit(depositMoney.getMoney());
 
-        String purchaseProduct = getPurchaseProduct();
-        products.isPurchaseAvailable(purchaseProduct);
+        while (!products.isPurchaseEnd(depositMoney.getMoney())) {
+            outputView.printRemainDeposit(depositMoney.getMoney());
+            String purchaseProduct = getPurchaseProduct();
+
+            if (products.isPurchaseAvailable(purchaseProduct)) {
+                Product product = products.getProduct(purchaseProduct);
+                product.decreaseQuantity();
+                depositMoney.payMoney(product.getPrice());
+            }
+        }
     }
 
     private Money getMachineMoney() {

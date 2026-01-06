@@ -18,6 +18,13 @@ public class Products {
         return true;
     }
 
+    public Product getProduct(String productName) {
+        return products.stream()
+                .filter(product -> product.isExist(productName))
+                .findAny()
+                .orElseThrow(() -> new IllegalArgumentException("[ERROR] 존재하지 않은 상품입니다."));
+    }
+
     public boolean isPurchaseEnd(int remainMoney) {
         return remainMoney < lowestPrice() || isSoldOut();
     }
