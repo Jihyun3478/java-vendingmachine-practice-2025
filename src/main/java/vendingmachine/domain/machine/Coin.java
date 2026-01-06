@@ -1,4 +1,4 @@
-package vendingmachine;
+package vendingmachine.domain.machine;
 
 public enum Coin {
     COIN_500(500),
