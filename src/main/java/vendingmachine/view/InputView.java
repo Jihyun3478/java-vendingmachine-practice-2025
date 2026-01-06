@@ -1,13 +1,15 @@
 package vendingmachine.view;
 
 import camp.nextstep.edu.missionutils.Console;
-import vendingmachine.util.InputParser;
 
 public class InputView {
-    public int readMachineMoney() {
+    public String readMachineMoney() {
         System.out.println("자판기가 보유하고 있는 금액을 입력해 주세요.");
+        return Console.readLine();
+    }
 
-        String input = Console.readLine();
-        return InputParser.parseNumber(input);
+    public String readProductInfo() {
+        System.out.println("상품명과 가격, 수량을 입력해 주세요.");
+        return Console.readLine();
     }
 }
